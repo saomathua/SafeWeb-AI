@@ -13,6 +13,15 @@ jobs:
       - run: docker run --rm --network none safeweb-tests
       - run: docker compose up -d --build --wait --wait-timeout 180
       - run: python3 scripts/smoke.py
+      - name: Restart both services and wait for health
+        run: |
+          docker compose stop
+          docker compose up -d --wait --wait-timeout 180
+          python3 scripts/smoke.py
+      - name: Reload Streamlit and submit an offline scan
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          node scripts/reopen.cjs
       - if: failure()
         run: docker compose logs --tail=60
       - if: always()

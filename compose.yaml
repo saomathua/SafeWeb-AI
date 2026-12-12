@@ -1,6 +1,7 @@
 services:
   api:
     build: .
+    restart: unless-stopped
     ports: ["127.0.0.1:8000:8000"]
     volumes: ["history:/app/state"]
     healthcheck:
@@ -10,6 +11,7 @@ services:
       retries: 10
   ui:
     build: .
+    restart: unless-stopped
     command: ["python", "-m", "streamlit", "run", "frontend/app.py", "--server.address=0.0.0.0", "--server.headless=true"]
     environment:
       SAFEWEB_API_URL: http://api:8000
