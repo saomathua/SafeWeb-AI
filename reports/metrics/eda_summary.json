@@ -1,0 +1,47 @@
+{
+  "raw_rows": 235795,
+  "clean_rows": 234434,
+  "artifact_audit": [
+    {
+      "Indicator": "URLSimilarityIndex == 100\n(Target Leakage)",
+      "Benign (%)": 100.0,
+      "Phishing (%)": 0.77864183466244
+    },
+    {
+      "Indicator": "Starts with https://\n(Scheme Bias)",
+      "Benign (%)": 100.0,
+      "Phishing (%)": 48.7354499975234
+    },
+    {
+      "Indicator": "Contains ://www.\n(Mitigated by ADR-006)",
+      "Benign (%)": 100.0,
+      "Phishing (%)": 41.370052999157956
+    },
+    {
+      "Indicator": "Has '/' after host\n(Root '/' Mitigated)",
+      "Benign (%)": 0.0,
+      "Phishing (%)": 59.86230125315765
+    }
+  ],
+  "canonical_url_length_stats": {
+    "benign": {
+      "min": 12,
+      "median": 23.0,
+      "mean": 23.23,
+      "p95": 32.0,
+      "max": 54
+    },
+    "phishing": {
+      "min": 11,
+      "median": 33.0,
+      "mean": 44.31,
+      "p95": 99.0,
+      "max": 6097
+    }
+  },
+  "figures_generated": [
+    "reports/figures/eda_class_and_split_distribution.png",
+    "reports/figures/eda_leakage_and_artifacts.png",
+    "reports/figures/eda_url_length_distribution.png"
+  ]
+}

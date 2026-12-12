@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0.0",
+  "num_features": 27,
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "domain_length",
+    "path_length",
+    "query_length",
+    "num_dots",
+    "num_hyphens",
+    "num_underscores",
+    "num_slashes",
+    "num_digits",
+    "num_special_characters",
+    "num_subdomains",
+    "has_ip_address",
+    "has_https",
+    "has_custom_port",
+    "domain_entropy",
+    "suspicious_tld_indicator",
+    "has_login_keyword",
+    "has_verify_keyword",
+    "has_account_keyword",
+    "has_security_keyword",
+    "suspicious_keyword_count",
+    "has_at_symbol",
+    "has_encoded_characters",
+    "has_suspicious_redirect_pattern",
+    "url_entropy",
+    "has_punycode"
+  ],
+  "specifications": [
+    {
+      "name": "url_length",
+      "dtype": "int",
+      "group": "structure",
+      "description": "Total character length of the trimmed input URL string.",
+      "formula": "len(raw_url)",
+      "output_range": "[4, 2048]",
+      "edge_cases": "Whitespace trimmed; capped at MAX_URL_LENGTH during validation."
+    },
+    {
+      "name": "hostname_length",
+      "dtype": "int",
+      "group": "structure",
+      "description": "Character length of the normalized hostname (excluding scheme, userinfo, and port).",
+      "formula": "len(hostname)",
+      "output_range": "[0, 255+]",
+      "edge_cases": "Brackets stripped for IPv6 literals; ASCII Punycode length used for valid IDN hosts."
+    },
+    {
+      "name": "domain_length",
+      "dtype": "int",
+      "group": "structure",
+      "description": "Character length of the registered domain (eTLD+1) such as 'example.com'.",
+      "formula": "len(registered_domain)",
+      "output_range": "[0, 255]",
+      "edge_cases": "Equals len(hostname) for IP hosts or single-label/unknown-TLD hosts."
+    },
+    {
+      "name": "path_length",
+      "dtype": "int",
+      "group": "structure",
+      "description": "Character length of the URL path component.",
+      "formula": "len(parsed.path)",
+      "output_range": "[0, 2048]",
+      "edge_cases": "0 when no path is present; 1 for root trailing slash '/'."
+    },
+    {
+      "name": "query_length",
+      "dtype": "int",
+      "group": "structure",
+      "description": "Character length of the query string (excluding leading '?').",
+      "formula": "len(parsed.query)",
+      "output_range": "[0, 2048]",
+      "edge_cases": "0 when no query string exists."
+    },
+    {
+      "name": "num_dots",
+      "dtype": "int",
+      "group": "structure",
+      "description": "Total count of '.' characters across the URL.",
+      "formula": "raw_url.count('.')",
+      "output_range": "[0, N]",
+      "edge_cases": "Captures multi-level subdomains, IPv4 octets, and dotted paths."
+    },
+    {
+      "name": "num_hyphens",
+      "dtype": "int",
+      "group": "structure",
+      "description": "Total count of '-' characters across the URL.",
+      "formula": "raw_url.count('-')",
+      "output_range": "[0, N]",
+      "edge_cases": "Elevated in spoofed hyphenated brand domains (e.g. secure-paypal-login.com)."
+    },
+    {
+      "name": "num_underscores",
+      "dtype": "int",
+      "group": "structure",
+      "description": "Total count of '_' characters across the URL.",
+      "formula": "raw_url.count('_')",
+      "output_range": "[0, N]",
+      "edge_cases": "0 for standard hostnames (RFC 1123 disallows '_' in DNS hostnames)."
+    },
+    {
+      "name": "num_slashes",
+      "dtype": "int",
+      "group": "structure",
+      "description": "Total count of '/' characters across the URL.",
+      "formula": "raw_url.count('/')",
+      "output_range": "[0, N]",
+      "edge_cases": "Includes '://' separator slashes if scheme was explicitly present."
+    },
+    {
+      "name": "num_digits",
+      "dtype": "int",
+      "group": "structure",
+      "description": "Total count of ASCII decimal digits ('0'-'9') in the URL.",
+      "formula": "sum(c.isascii() and c.isdigit() for c in raw_url)",
+      "output_range": "[0, N]",
+      "edge_cases": "Restricts to ASCII digits to avoid Unicode superscript/numeric ambiguity."
+    },
+    {
+      "name": "num_special_characters",
+      "dtype": "int",
+      "group": "structure",
+      "description": "Count of special non-alphanumeric URL symbols excluding '.', '-', '_', '/'.",
+      "formula": "sum(1 for c in raw_url if not c.isalnum() and c not in {'.', '-', '_', '/'})",
+      "output_range": "[0, N]",
+      "edge_cases": "Captures '?', '=', '&', '%', '@', ':', '#', ';', '~', '+', '!', '$', etc. without double-counting '.', '-', '_', '/'."
+    },
+    {
+      "name": "num_subdomains",
+      "dtype": "int",
+      "group": "domain",
+      "description": "Number of subdomain labels preceding the registered domain.",
+      "formula": "len([lbl for lbl in subdomain.split('.') if lbl]) if not is_ip else 0",
+      "output_range": "[0, N]",
+      "edge_cases": "0 for IP hosts and apex domains; 'www.example.com' yields 1; 'a.b.example.co.uk' yields 2."
+    },
+    {
+      "name": "has_ip_address",
+      "dtype": "int",
+      "group": "domain",
+      "description": "Binary indicator whether the host is an IPv4, IPv6, integer, or hex IP address (consolidated with has_ip_host).",
+      "formula": "1 if host parses as IPv4/IPv6/decimal-IP/hex-IP else 0",
+      "output_range": "{0, 1}",
+      "edge_cases": "Handles standard IPv4, bracketed IPv6, decimal 32-bit IP, and 0x-prefixed hex IPv4."
+    },
+    {
+      "name": "has_https",
+      "dtype": "int",
+      "group": "domain",
+      "description": "Binary indicator whether the input URL explicitly uses the 'https' scheme.",
+      "formula": "1 if explicit_scheme == 'https' else 0",
+      "output_range": "{0, 1}",
+      "edge_cases": "0 when scheme is 'http' or omitted; note HTTPS alone does not imply safety."
+    },
+    {
+      "name": "has_custom_port",
+      "dtype": "int",
+      "group": "domain",
+      "description": "Binary indicator whether an explicit non-default port is present (consolidated with has_unusual_port).",
+      "formula": "1 if explicit_port is not None and explicit_port != DEFAULT_PORTS.get(scheme) else 0",
+      "output_range": "{0, 1}",
+      "edge_cases": "http://example.com:80 -> 0; https://example.com:443 -> 0; http://example.com:8080 -> 1; invalid out-of-range port -> 1."
+    },
+    {
+      "name": "domain_entropy",
+      "dtype": "float",
+      "group": "domain",
+      "description": "Shannon character entropy (bits) of the normalized hostname.",
+      "formula": "-sum(p_i * log2(p_i)) over characters in hostname",
+      "output_range": "[0.0, ~6.0]",
+      "edge_cases": "0.0 for empty or single-character repeated hostname; higher for DGA/random hosts."
+    },
+    {
+      "name": "suspicious_tld_indicator",
+      "dtype": "int",
+      "group": "domain",
+      "description": "Binary indicator whether the extracted top-level suffix matches the static config-managed high-abuse TLD set.",
+      "formula": "1 if final_tld_label in SUSPICIOUS_TLDS else 0",
+      "output_range": "{0, 1}",
+      "edge_cases": "0 for IP hosts or multi-part suffixes whose terminal TLD is not in SUSPICIOUS_TLDS."
+    },
+    {
+      "name": "has_login_keyword",
+      "dtype": "int",
+      "group": "keyword",
+      "description": "Binary indicator for login-related lure keywords in hostname/path/query/fragment.",
+      "formula": "1 if any(k in target_text for k in LOGIN_KEYWORDS) else 0",
+      "output_range": "{0, 1}",
+      "edge_cases": "Case-insensitive check on percent-decoded + raw lowercased URL (excluding scheme)."
+    },
+    {
+      "name": "has_verify_keyword",
+      "dtype": "int",
+      "group": "keyword",
+      "description": "Binary indicator for verification lure keywords ('verify', 'confirm').",
+      "formula": "1 if any(k in target_text for k in VERIFY_KEYWORDS) else 0",
+      "output_range": "{0, 1}",
+      "edge_cases": "Case-insensitive check excluding scheme."
+    },
+    {
+      "name": "has_account_keyword",
+      "dtype": "int",
+      "group": "keyword",
+      "description": "Binary indicator for account/financial lure keywords ('account', 'banking', 'wallet').",
+      "formula": "1 if any(k in target_text for k in ACCOUNT_KEYWORDS) else 0",
+      "output_range": "{0, 1}",
+      "edge_cases": "Case-insensitive check excluding scheme."
+    },
+    {
+      "name": "has_security_keyword",
+      "dtype": "int",
+      "group": "keyword",
+      "description": "Binary indicator for security/credential lure keywords ('secure', 'password', 'authentication', 'update').",
+      "formula": "1 if any(k in target_text for k in SECURITY_KEYWORDS) else 0",
+      "output_range": "{0, 1}",
+      "edge_cases": "Case-insensitive check excluding scheme."
+    },
+    {
+      "name": "suspicious_keyword_count",
+      "dtype": "int",
+      "group": "keyword",
+      "description": "Count of distinct keywords from SUSPICIOUS_KEYWORDS present in the URL (excluding scheme).",
+      "formula": "sum(1 for k in SUSPICIOUS_KEYWORDS if k in target_text)",
+      "output_range": "[0, 10]",
+      "edge_cases": "Bounded at 10; counts distinct keyword types rather than raw repetitions."
+    },
+    {
+      "name": "has_at_symbol",
+      "dtype": "int",
+      "group": "technical",
+      "description": "Binary indicator whether '@' appears in the URL (classic userinfo spoofing pattern).",
+      "formula": "1 if '@' in raw_url else 0",
+      "output_range": "{0, 1}",
+      "edge_cases": "Detects '@' anywhere in URL, including authority userinfo and query."
+    },
+    {
+      "name": "has_encoded_characters",
+      "dtype": "int",
+      "group": "technical",
+      "description": "Binary indicator whether valid percent-encoded octets (%XX) appear in the URL.",
+      "formula": "1 if regex r'%[0-9a-fA-F]{2}' matches raw_url else 0",
+      "output_range": "{0, 1}",
+      "edge_cases": "Ignores lone '%' not followed by two hex digits."
+    },
+    {
+      "name": "has_suspicious_redirect_pattern",
+      "dtype": "int",
+      "group": "technical",
+      "description": "Binary indicator for double-slash '//' after scheme, embedded 'http(s)://' in path/query, or redirect query parameters pointing to URLs.",
+      "formula": "1 if ('//' in after_scheme) or ('http://'/'https://' in path_query) or redirect_param_has_url else 0",
+      "output_range": "{0, 1}",
+      "edge_cases": "Inspects both raw and percent-decoded path/query safely."
+    },
+    {
+      "name": "url_entropy",
+      "dtype": "float",
+      "group": "technical",
+      "description": "Shannon character entropy (bits) of the complete trimmed URL string.",
+      "formula": "-sum(p_i * log2(p_i)) over characters in raw_url",
+      "output_range": "[0.0, ~6.6]",
+      "edge_cases": "0.0 for empty or single-repeated-character strings."
+    },
+    {
+      "name": "has_punycode",
+      "dtype": "int",
+      "group": "technical",
+      "description": "Binary indicator for IDN/Punycode hostnames ('xn--' label or non-ASCII hostname characters).",
+      "formula": "1 if ('xn--' in raw_hostname.lower()) or any(ord(c) > 127 for c in raw_hostname) else 0",
+      "output_range": "{0, 1}",
+      "edge_cases": "Flags both raw Unicode IDN domains and ASCII ACE-encoded 'xn--' domains."
+    }
+  ]
+}

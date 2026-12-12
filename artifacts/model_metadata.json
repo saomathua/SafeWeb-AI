@@ -1,0 +1,245 @@
+{
+  "model_key": "decision_tree",
+  "model_name": "Decision Tree",
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-05T08:36:11.022201+00:00",
+  "random_seed": 42,
+  "num_features": 27,
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "domain_length",
+    "path_length",
+    "query_length",
+    "num_dots",
+    "num_hyphens",
+    "num_underscores",
+    "num_slashes",
+    "num_digits",
+    "num_special_characters",
+    "num_subdomains",
+    "has_ip_address",
+    "has_https",
+    "has_custom_port",
+    "domain_entropy",
+    "suspicious_tld_indicator",
+    "has_login_keyword",
+    "has_verify_keyword",
+    "has_account_keyword",
+    "has_security_keyword",
+    "suspicious_keyword_count",
+    "has_at_symbol",
+    "has_encoded_characters",
+    "has_suspicious_redirect_pattern",
+    "url_entropy",
+    "has_punycode"
+  ],
+  "best_params": {
+    "max_depth": 8,
+    "min_samples_leaf": 20,
+    "class_weight": null
+  },
+  "calibration_method": "isotonic_cv5_group",
+  "probability_calibrated": true,
+  "val_metrics": {
+    "accuracy": 0.973582,
+    "precision": 0.961886,
+    "recall": 0.976503,
+    "f1": 0.969139,
+    "roc_auc": 0.995223,
+    "pr_auc": 0.993955,
+    "brier_score": 0.020634,
+    "log_loss": 0.079854,
+    "ece_10bin": 0.01663,
+    "threshold": 0.5,
+    "confusion_matrix": {
+      "tn": 19649,
+      "fp": 578,
+      "fn": 351,
+      "tp": 14587
+    },
+    "fpr": 0.028576,
+    "fnr": 0.023497
+  },
+  "single_url_inference_ms": 5.8367,
+  "reload_verified": true,
+  "test_metrics": {
+    "accuracy": 0.977876,
+    "precision": 0.957956,
+    "recall": 0.991431,
+    "f1": 0.974406,
+    "roc_auc": 0.996706,
+    "pr_auc": 0.996256,
+    "brier_score": 0.018132,
+    "log_loss": 0.069919,
+    "ece_10bin": 0.024812,
+    "threshold": 0.5,
+    "confusion_matrix": {
+      "tn": 19577,
+      "fp": 650,
+      "fn": 128,
+      "tp": 14810
+    },
+    "fpr": 0.032135,
+    "fnr": 0.008569
+  },
+  "test_inference_time_ms": 6.7455,
+  "global_feature_importance": {
+    "permutation_val_top10": [
+      {
+        "feature": "num_subdomains",
+        "importance_mean": 0.195553,
+        "importance_std": 0.00425
+      },
+      {
+        "feature": "num_digits",
+        "importance_mean": 0.118485,
+        "importance_std": 0.001518
+      },
+      {
+        "feature": "has_https",
+        "importance_mean": 0.081031,
+        "importance_std": 0.001484
+      },
+      {
+        "feature": "num_slashes",
+        "importance_mean": 0.055646,
+        "importance_std": 0.001486
+      },
+      {
+        "feature": "url_length",
+        "importance_mean": 0.027717,
+        "importance_std": 0.001625
+      },
+      {
+        "feature": "num_special_characters",
+        "importance_mean": 0.010199,
+        "importance_std": 0.001004
+      },
+      {
+        "feature": "num_dots",
+        "importance_mean": 0.005445,
+        "importance_std": 0.000526
+      },
+      {
+        "feature": "suspicious_tld_indicator",
+        "importance_mean": 0.00467,
+        "importance_std": 0.000673
+      },
+      {
+        "feature": "domain_entropy",
+        "importance_mean": 0.002217,
+        "importance_std": 0.000587
+      },
+      {
+        "feature": "num_hyphens",
+        "importance_mean": 0.00079,
+        "importance_std": 0.0003
+      }
+    ],
+    "native_top10": [
+      {
+        "feature": "has_https",
+        "importance": 0.549143,
+        "raw_value": 0.549143,
+        "source": "Gini / Mean Decrease in Impurity"
+      },
+      {
+        "feature": "num_slashes",
+        "importance": 0.304763,
+        "raw_value": 0.304763,
+        "source": "Gini / Mean Decrease in Impurity"
+      },
+      {
+        "feature": "num_subdomains",
+        "importance": 0.124556,
+        "raw_value": 0.124556,
+        "source": "Gini / Mean Decrease in Impurity"
+      },
+      {
+        "feature": "suspicious_tld_indicator",
+        "importance": 0.005027,
+        "raw_value": 0.005027,
+        "source": "Gini / Mean Decrease in Impurity"
+      },
+      {
+        "feature": "num_special_characters",
+        "importance": 0.004639,
+        "raw_value": 0.004639,
+        "source": "Gini / Mean Decrease in Impurity"
+      },
+      {
+        "feature": "url_length",
+        "importance": 0.004097,
+        "raw_value": 0.004097,
+        "source": "Gini / Mean Decrease in Impurity"
+      },
+      {
+        "feature": "num_digits",
+        "importance": 0.002321,
+        "raw_value": 0.002321,
+        "source": "Gini / Mean Decrease in Impurity"
+      },
+      {
+        "feature": "num_dots",
+        "importance": 0.002118,
+        "raw_value": 0.002118,
+        "source": "Gini / Mean Decrease in Impurity"
+      },
+      {
+        "feature": "num_hyphens",
+        "importance": 0.001704,
+        "raw_value": 0.001704,
+        "source": "Gini / Mean Decrease in Impurity"
+      },
+      {
+        "feature": "suspicious_keyword_count",
+        "importance": 0.000703,
+        "raw_value": 0.000703,
+        "source": "Gini / Mean Decrease in Impurity"
+      }
+    ],
+    "shap_top10": [
+      {
+        "feature": "num_subdomains",
+        "mean_abs_shap": 0.251924
+      },
+      {
+        "feature": "has_https",
+        "mean_abs_shap": 0.196556
+      },
+      {
+        "feature": "num_slashes",
+        "mean_abs_shap": 0.09207
+      },
+      {
+        "feature": "num_digits",
+        "mean_abs_shap": 0.042682
+      },
+      {
+        "feature": "url_length",
+        "mean_abs_shap": 0.021794
+      },
+      {
+        "feature": "suspicious_tld_indicator",
+        "mean_abs_shap": 0.009115
+      },
+      {
+        "feature": "num_hyphens",
+        "mean_abs_shap": 0.007797
+      },
+      {
+        "feature": "num_dots",
+        "mean_abs_shap": 0.006148
+      },
+      {
+        "feature": "num_special_characters",
+        "mean_abs_shap": 0.004515
+      },
+      {
+        "feature": "domain_entropy",
+        "mean_abs_shap": 0.003238
+      }
+    ]
+  }
+}

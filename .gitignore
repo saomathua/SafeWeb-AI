@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local runtime DB & temporary files
+*.sqlite3-journal
+*.db-journal
+artifacts/scan_history.db
+data/raw/*.csv
+data/processed/*.parquet
+data/processed/*.csv
+
+# Keep folder docs & metadata
+!data/README.md
+!data/raw/uci_metadata.json
