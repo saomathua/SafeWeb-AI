@@ -1,0 +1,12 @@
+name: Verify Docker runner
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker version && docker compose version
+      - run: docker run --rm --network none python:3.12-slim python -V
+      - run: python -m compileall -q src
