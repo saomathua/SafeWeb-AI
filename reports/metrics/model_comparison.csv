@@ -1,0 +1,5 @@
+Model,Model_Key,Selected,Calibration,Accuracy,Precision,Recall,F1,ROC_AUC,PR_AUC,Brier_Score,ECE_10bin,TP,TN,FP,FN,Train_Time_Sec,Inference_ms
+Logistic Regression,logistic_regression,False,native_verified,0.974207,0.947674,0.994176,0.970368,0.996693,0.996753,0.019983,0.030478,14851,19407,820,87,0.517,0.4025
+Decision Tree,decision_tree,True,isotonic_cv5_group,0.977876,0.957956,0.991431,0.974406,0.996706,0.996256,0.018132,0.024812,14810,19577,650,128,2.878,6.7455
+Random Forest,random_forest,False,native_verified,0.977876,0.958134,0.99123,0.974401,0.997148,0.997198,0.016559,0.024627,14807,19580,647,131,5.472,42.3861
+Support Vector Machine (LinearSVC),svm,False,sigmoid_cv5_group,0.95797,0.914307,0.994243,0.952601,0.996092,0.995808,0.027705,0.038949,14852,18835,1392,86,23.384,7.9819

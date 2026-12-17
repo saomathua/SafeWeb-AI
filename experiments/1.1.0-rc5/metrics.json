@@ -1,0 +1,223 @@
+{
+  "version": "1.1.0-rc5",
+  "inputs": {
+    "data/processed/train_features.csv": "2362f5a1dd618057e1e0150cda10ac4ce7417dfb77e0ef512022f3eee954d302",
+    "data/processed/val_features.csv": "ab314889ab916c77426133e4683671b43cd64d2699b2cb0c48c28ac2dfab1a2f",
+    "data/processed/test_features.csv": "0a5a0ff5e32334a6db3393c359634c954e5673f5d0fae406a54d8aad341591ec",
+    "data/processed/edgephish-v1.csv": "6e5e9446cdc7a2990bbf11c89baed2a3e7d34d56e5d1e690db3b25a2cb396186",
+    "data/reference-v1.csv": "191e5556b4fbe503138342b28ad1474948d0b068fdc47a4c9d5f017e6e0b33d2"
+  },
+  "script_sha256": "4803322b94d3a71d8155b94fd464185bb8d3e15382d4226e8d4c34d7f1ef259e",
+  "model_sha256": "43aaebb36abc979152a5a8c56f43f86504fcf029669ac83d0469cb43ad42bf6e",
+  "added_rows": 24245,
+  "training_rows": 391898,
+  "validation": {
+    "phi": {
+      "accuracy": 0.934679,
+      "precision": 0.944949,
+      "recall": 0.898581,
+      "f1": 0.921182,
+      "roc_auc": 0.988703,
+      "pr_auc": 0.984971,
+      "brier_score": 0.041734,
+      "log_loss": 0.145959,
+      "ece_10bin": 0.035181,
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "tn": 19445,
+        "fp": 782,
+        "fn": 1515,
+        "tp": 13423
+      },
+      "fpr": 0.038661,
+      "fnr": 0.101419,
+      "https_count": 12315,
+      "https_recall": 0.881851400730816
+    },
+    "edge": {
+      "accuracy": 0.938212,
+      "precision": 0.913433,
+      "recall": 0.978665,
+      "f1": 0.944925,
+      "roc_auc": 0.989704,
+      "pr_auc": 0.991669,
+      "brier_score": 0.046586,
+      "log_loss": 0.158953,
+      "ece_10bin": 0.049492,
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "tn": 17803,
+        "fp": 2191,
+        "fn": 504,
+        "tp": 23119
+      },
+      "fpr": 0.109583,
+      "fnr": 0.021335,
+      "https_count": 440,
+      "https_recall": 0.9045454545454545
+    }
+  },
+  "eligible": false,
+  "threshold": 0.5,
+  "external": {
+    "other_protocol": 58,
+    "overlap": 542,
+    "ambiguous": 18,
+    "duplicate": 2,
+    "invalid": 1,
+    "blank": 23161,
+    "kept": 385,
+    "domains": 325
+  },
+  "reference_rows": 200,
+  "external_sha256": "1ac9232f3604151605bf0f63e722eb0ae4ae61f040cb5fab6f547f6242fb6d09",
+  "comparison": {
+    "baseline": {
+      "sha256": "476c035bbe4c9f59ef191dd103d5bdfabc16b2bacaaebfda31443c8463a51a20",
+      "phi": {
+        "accuracy": 0.977876,
+        "precision": 0.957956,
+        "recall": 0.991431,
+        "f1": 0.974406,
+        "roc_auc": 0.996706,
+        "pr_auc": 0.996256,
+        "brier_score": 0.018132,
+        "log_loss": 0.069919,
+        "ece_10bin": 0.024812,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 19577,
+          "fp": 650,
+          "fn": 128,
+          "tp": 14810
+        },
+        "fpr": 0.032135,
+        "fnr": 0.008569,
+        "https_count": 11862,
+        "https_recall": 0.9892092395886023
+      },
+      "edge": {
+        "accuracy": 0.543297,
+        "precision": 0.542525,
+        "recall": 0.999915,
+        "f1": 0.703404,
+        "roc_auc": 0.503794,
+        "pr_auc": 0.543491,
+        "brier_score": 0.456022,
+        "log_loss": 3.988608,
+        "ece_10bin": 0.456195,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 76,
+          "fp": 19918,
+          "fn": 2,
+          "tp": 23621
+        },
+        "fpr": 0.996199,
+        "fnr": 8.5e-05,
+        "https_count": 298,
+        "https_recall": 0.9932885906040269
+      },
+      "reference_alerts": 200,
+      "external_alerts": 274
+    },
+    "rc3": {
+      "sha256": "36bb137d1b368bbd126d655324703135bf513bc79784838911d2fd1c6bf2fb1c",
+      "phi": {
+        "accuracy": 0.971705,
+        "precision": 0.956818,
+        "recall": 0.977507,
+        "f1": 0.967052,
+        "roc_auc": 0.995792,
+        "pr_auc": 0.995451,
+        "brier_score": 0.020784,
+        "log_loss": 0.079373,
+        "ece_10bin": 0.020047,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 19568,
+          "fp": 659,
+          "fn": 336,
+          "tp": 14602
+        },
+        "fpr": 0.03258,
+        "fnr": 0.022493,
+        "https_count": 11862,
+        "https_recall": 0.9734446130500759
+      },
+      "edge": {
+        "accuracy": 0.935071,
+        "precision": 0.908934,
+        "recall": 0.978115,
+        "f1": 0.942256,
+        "roc_auc": 0.989824,
+        "pr_auc": 0.991623,
+        "brier_score": 0.046582,
+        "log_loss": 0.157388,
+        "ece_10bin": 0.046814,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 17679,
+          "fp": 2315,
+          "fn": 517,
+          "tp": 23106
+        },
+        "fpr": 0.115785,
+        "fnr": 0.021885,
+        "https_count": 298,
+        "https_recall": 0.714765100671141
+      },
+      "reference_alerts": 61,
+      "external_alerts": 216
+    },
+    "rc5": {
+      "sha256": "43aaebb36abc979152a5a8c56f43f86504fcf029669ac83d0469cb43ad42bf6e",
+      "phi": {
+        "accuracy": 0.967382,
+        "precision": 0.944785,
+        "recall": 0.980519,
+        "f1": 0.962321,
+        "roc_auc": 0.99478,
+        "pr_auc": 0.994292,
+        "brier_score": 0.025135,
+        "log_loss": 0.099637,
+        "ece_10bin": 0.034612,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 19371,
+          "fp": 856,
+          "fn": 291,
+          "tp": 14647
+        },
+        "fpr": 0.04232,
+        "fnr": 0.019481,
+        "https_count": 11862,
+        "https_recall": 0.9772382397572079
+      },
+      "edge": {
+        "accuracy": 0.935025,
+        "precision": 0.908766,
+        "recall": 0.978242,
+        "f1": 0.942225,
+        "roc_auc": 0.989778,
+        "pr_auc": 0.991607,
+        "brier_score": 0.047536,
+        "log_loss": 0.161871,
+        "ece_10bin": 0.051184,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 17674,
+          "fp": 2320,
+          "fn": 514,
+          "tp": 23109
+        },
+        "fpr": 0.116035,
+        "fnr": 0.021758,
+        "https_count": 298,
+        "https_recall": 0.738255033557047
+      },
+      "reference_alerts": 59,
+      "external_alerts": 228
+    }
+  }
+}

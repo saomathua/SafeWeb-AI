@@ -1,0 +1,760 @@
+{
+  "version": "1.1.0-rc3",
+  "edge_audit": {
+    "raw": 340000,
+    "invalid": 386,
+    "overlap": 48183,
+    "conflicting_rows": 0,
+    "duplicates": 648,
+    "kept": 290783,
+    "doi": "10.5281/zenodo.19371661",
+    "sha256": "8a864a7fb867cce6f2a3dfff9c11ad327a95b9fa01d9912ee6c9b918e24c3d4d",
+    "features_sha256": "6e5e9446cdc7a2990bbf11c89baed2a3e7d34d56e5d1e690db3b25a2cb396186",
+    "split": {
+      "method": "Deterministic LPT Stratified Group Split (70/15/15) by registered_domain",
+      "group_unit": "registered_domain",
+      "random_seed": 42,
+      "url_overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "registered_domain_overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "splits": {
+        "train": {
+          "rows": 203549,
+          "proportion": 0.700003,
+          "benign_0": 93308,
+          "phishing_1": 110241,
+          "phishing_rate": 0.541594,
+          "unique_registered_domains": 135758
+        },
+        "val": {
+          "rows": 43617,
+          "proportion": 0.149998,
+          "benign_0": 19994,
+          "phishing_1": 23623,
+          "phishing_rate": 0.541601,
+          "unique_registered_domains": 10720
+        },
+        "test": {
+          "rows": 43617,
+          "proportion": 0.149998,
+          "benign_0": 19994,
+          "phishing_1": 23623,
+          "phishing_rate": 0.541601,
+          "unique_registered_domains": 10723
+        }
+      }
+    }
+  },
+  "train_rows": 367653,
+  "phishing_rows": 179950,
+  "models": {
+    "decision_tree": {
+      "sha256": "640d9a5c1e7daed7d63b900b67043abe2c5534ba8ea214e751a2e00815f74cd2",
+      "phi_val": {
+        "accuracy": 0.935703,
+        "precision": 0.950594,
+        "recall": 0.895167,
+        "f1": 0.922048,
+        "roc_auc": 0.987529,
+        "pr_auc": 0.983247,
+        "brier_score": 0.043215,
+        "log_loss": 0.143427,
+        "ece_10bin": 0.038577,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 19532,
+          "fp": 695,
+          "fn": 1566,
+          "tp": 13372
+        },
+        "fpr": 0.03436,
+        "fnr": 0.104833
+      },
+      "edge_val": {
+        "accuracy": 0.905656,
+        "precision": 0.872006,
+        "recall": 0.96787,
+        "f1": 0.917441,
+        "roc_auc": 0.973497,
+        "pr_auc": 0.972924,
+        "brier_score": 0.070011,
+        "log_loss": 0.227778,
+        "ece_10bin": 0.056901,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 16638,
+          "fp": 3356,
+          "fn": 759,
+          "tp": 22864
+        },
+        "fpr": 0.16785,
+        "fnr": 0.03213
+      },
+      "original": {
+        "phi": {
+          "accuracy": 0.977876,
+          "precision": 0.957956,
+          "recall": 0.991431,
+          "f1": 0.974406,
+          "roc_auc": 0.996706,
+          "pr_auc": 0.996256,
+          "brier_score": 0.018132,
+          "log_loss": 0.069919,
+          "ece_10bin": 0.024812,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 19577,
+            "fp": 650,
+            "fn": 128,
+            "tp": 14810
+          },
+          "fpr": 0.032135,
+          "fnr": 0.008569
+        },
+        "edge": {
+          "accuracy": 0.543297,
+          "precision": 0.542525,
+          "recall": 0.999915,
+          "f1": 0.703404,
+          "roc_auc": 0.503794,
+          "pr_auc": 0.543491,
+          "brier_score": 0.456022,
+          "log_loss": 3.988608,
+          "ece_10bin": 0.456195,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 76,
+            "fp": 19918,
+            "fn": 2,
+            "tp": 23621
+          },
+          "fpr": 0.996199,
+          "fnr": 8.5e-05
+        },
+        "reference_alerts": 200
+      },
+      "rc2": {
+        "phi": {
+          "accuracy": 0.96906,
+          "precision": 0.945796,
+          "recall": 0.983532,
+          "f1": 0.964295,
+          "roc_auc": 0.995672,
+          "pr_auc": 0.994699,
+          "brier_score": 0.021573,
+          "log_loss": 0.079386,
+          "ece_10bin": 0.023701,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 19385,
+            "fp": 842,
+            "fn": 246,
+            "tp": 14692
+          },
+          "fpr": 0.041628,
+          "fnr": 0.016468
+        },
+        "edge": {
+          "accuracy": 0.661325,
+          "precision": 0.615497,
+          "recall": 0.998349,
+          "f1": 0.761511,
+          "roc_auc": 0.766017,
+          "pr_auc": 0.717011,
+          "brier_score": 0.311485,
+          "log_loss": 1.719396,
+          "ece_10bin": 0.346097,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 5261,
+            "fp": 14733,
+            "fn": 39,
+            "tp": 23584
+          },
+          "fpr": 0.736871,
+          "fnr": 0.001651
+        },
+        "reference_alerts": 122
+      },
+      "rc3": {
+        "phi": {
+          "accuracy": 0.965278,
+          "precision": 0.944751,
+          "recall": 0.975298,
+          "f1": 0.959781,
+          "roc_auc": 0.993544,
+          "pr_auc": 0.992413,
+          "brier_score": 0.023941,
+          "log_loss": 0.089104,
+          "ece_10bin": 0.022047,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 19375,
+            "fp": 852,
+            "fn": 369,
+            "tp": 14569
+          },
+          "fpr": 0.042122,
+          "fnr": 0.024702
+        },
+        "edge": {
+          "accuracy": 0.904877,
+          "precision": 0.867489,
+          "recall": 0.972992,
+          "f1": 0.917217,
+          "roc_auc": 0.972676,
+          "pr_auc": 0.971923,
+          "brier_score": 0.070931,
+          "log_loss": 0.2321,
+          "ece_10bin": 0.061144,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 16483,
+            "fp": 3511,
+            "fn": 638,
+            "tp": 22985
+          },
+          "fpr": 0.175603,
+          "fnr": 0.027008
+        },
+        "reference_alerts": 56
+      }
+    },
+    "logistic_regression": {
+      "sha256": "cbc16409a070bdedc153c1057573f19fc328e638bc77b2101e27940cdf04e0c3",
+      "phi_val": {
+        "accuracy": 0.908517,
+        "precision": 0.889221,
+        "recall": 0.896305,
+        "f1": 0.892749,
+        "roc_auc": 0.907198,
+        "pr_auc": 0.924933,
+        "brier_score": 0.076715,
+        "log_loss": 0.302423,
+        "ece_10bin": 0.033475,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 18559,
+          "fp": 1668,
+          "fn": 1549,
+          "tp": 13389
+        },
+        "fpr": 0.082464,
+        "fnr": 0.103695
+      },
+      "edge_val": {
+        "accuracy": 0.886352,
+        "precision": 0.836931,
+        "recall": 0.981374,
+        "f1": 0.903416,
+        "roc_auc": 0.980409,
+        "pr_auc": 0.984502,
+        "brier_score": 0.069717,
+        "log_loss": 0.217462,
+        "ece_10bin": 0.066834,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 15477,
+          "fp": 4517,
+          "fn": 440,
+          "tp": 23183
+        },
+        "fpr": 0.225918,
+        "fnr": 0.018626
+      },
+      "original": {
+        "phi": {
+          "accuracy": 0.974207,
+          "precision": 0.947674,
+          "recall": 0.994176,
+          "f1": 0.970368,
+          "roc_auc": 0.996693,
+          "pr_auc": 0.996753,
+          "brier_score": 0.019983,
+          "log_loss": 0.076733,
+          "ece_10bin": 0.030478,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 19407,
+            "fp": 820,
+            "fn": 87,
+            "tp": 14851
+          },
+          "fpr": 0.04054,
+          "fnr": 0.005824
+        },
+        "edge": {
+          "accuracy": 0.543962,
+          "precision": 0.542889,
+          "recall": 0.999873,
+          "f1": 0.703699,
+          "roc_auc": 0.626754,
+          "pr_auc": 0.619193,
+          "brier_score": 0.455831,
+          "log_loss": 14.608233,
+          "ece_10bin": 0.455968,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 106,
+            "fp": 19888,
+            "fn": 3,
+            "tp": 23620
+          },
+          "fpr": 0.994698,
+          "fnr": 0.000127
+        },
+        "reference_alerts": 200
+      },
+      "rc2": {
+        "phi": {
+          "accuracy": 0.961297,
+          "precision": 0.930115,
+          "recall": 0.982729,
+          "f1": 0.955698,
+          "roc_auc": 0.993917,
+          "pr_auc": 0.993516,
+          "brier_score": 0.028919,
+          "log_loss": 0.109251,
+          "ece_10bin": 0.037578,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 19124,
+            "fp": 1103,
+            "fn": 258,
+            "tp": 14680
+          },
+          "fpr": 0.054531,
+          "fnr": 0.017271
+        },
+        "edge": {
+          "accuracy": 0.658894,
+          "precision": 0.614185,
+          "recall": 0.995598,
+          "f1": 0.759707,
+          "roc_auc": 0.897139,
+          "pr_auc": 0.883863,
+          "brier_score": 0.318973,
+          "log_loss": 4.028958,
+          "ece_10bin": 0.342039,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 5220,
+            "fp": 14774,
+            "fn": 104,
+            "tp": 23519
+          },
+          "fpr": 0.738922,
+          "fnr": 0.004402
+        },
+        "reference_alerts": 93
+      },
+      "rc3": {
+        "phi": {
+          "accuracy": 0.942386,
+          "precision": 0.897048,
+          "recall": 0.976436,
+          "f1": 0.93506,
+          "roc_auc": 0.981641,
+          "pr_auc": 0.98171,
+          "brier_score": 0.044256,
+          "log_loss": 0.176943,
+          "ece_10bin": 0.052414,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 18553,
+            "fp": 1674,
+            "fn": 352,
+            "tp": 14586
+          },
+          "fpr": 0.082761,
+          "fnr": 0.023564
+        },
+        "edge": {
+          "accuracy": 0.888209,
+          "precision": 0.840075,
+          "recall": 0.980189,
+          "f1": 0.90474,
+          "roc_auc": 0.980179,
+          "pr_auc": 0.984522,
+          "brier_score": 0.069308,
+          "log_loss": 0.215223,
+          "ece_10bin": 0.064598,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 15586,
+            "fp": 4408,
+            "fn": 468,
+            "tp": 23155
+          },
+          "fpr": 0.220466,
+          "fnr": 0.019811
+        },
+        "reference_alerts": 59
+      }
+    },
+    "svm": {
+      "sha256": "b9e7ded92ccbcb02b7ce7564bf18ceeb65e4cae1d4c73730aa6dab6e633db114",
+      "phi_val": {
+        "accuracy": 0.909797,
+        "precision": 0.893722,
+        "recall": 0.893962,
+        "f1": 0.893842,
+        "roc_auc": 0.905408,
+        "pr_auc": 0.923411,
+        "brier_score": 0.075172,
+        "log_loss": 0.292921,
+        "ece_10bin": 0.023854,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 18639,
+          "fp": 1588,
+          "fn": 1584,
+          "tp": 13354
+        },
+        "fpr": 0.078509,
+        "fnr": 0.106038
+      },
+      "edge_val": {
+        "accuracy": 0.882179,
+        "precision": 0.829671,
+        "recall": 0.984591,
+        "f1": 0.900517,
+        "roc_auc": 0.980289,
+        "pr_auc": 0.984402,
+        "brier_score": 0.072373,
+        "log_loss": 0.221528,
+        "ece_10bin": 0.070978,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 15219,
+          "fp": 4775,
+          "fn": 364,
+          "tp": 23259
+        },
+        "fpr": 0.238822,
+        "fnr": 0.015409
+      },
+      "original": {
+        "phi": {
+          "accuracy": 0.95797,
+          "precision": 0.914307,
+          "recall": 0.994243,
+          "f1": 0.952601,
+          "roc_auc": 0.996092,
+          "pr_auc": 0.995808,
+          "brier_score": 0.027705,
+          "log_loss": 0.102827,
+          "ece_10bin": 0.038949,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 18835,
+            "fp": 1392,
+            "fn": 86,
+            "tp": 14852
+          },
+          "fpr": 0.068819,
+          "fnr": 0.005757
+        },
+        "edge": {
+          "accuracy": 0.543527,
+          "precision": 0.54265,
+          "recall": 0.999915,
+          "f1": 0.703508,
+          "roc_auc": 0.676064,
+          "pr_auc": 0.664826,
+          "brier_score": 0.456273,
+          "log_loss": 13.288558,
+          "ece_10bin": 0.456375,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 86,
+            "fp": 19908,
+            "fn": 2,
+            "tp": 23621
+          },
+          "fpr": 0.995699,
+          "fnr": 8.5e-05
+        },
+        "reference_alerts": 200
+      },
+      "rc2": {
+        "phi": {
+          "accuracy": 0.943154,
+          "precision": 0.893402,
+          "recall": 0.983532,
+          "f1": 0.936303,
+          "roc_auc": 0.993453,
+          "pr_auc": 0.992725,
+          "brier_score": 0.03498,
+          "log_loss": 0.123293,
+          "ece_10bin": 0.04242,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 18474,
+            "fp": 1753,
+            "fn": 246,
+            "tp": 14692
+          },
+          "fpr": 0.086666,
+          "fnr": 0.016468
+        },
+        "edge": {
+          "accuracy": 0.667217,
+          "precision": 0.619905,
+          "recall": 0.996656,
+          "f1": 0.764378,
+          "roc_auc": 0.899294,
+          "pr_auc": 0.89564,
+          "brier_score": 0.30861,
+          "log_loss": 2.728201,
+          "ece_10bin": 0.33357,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 5558,
+            "fp": 14436,
+            "fn": 79,
+            "tp": 23544
+          },
+          "fpr": 0.722017,
+          "fnr": 0.003344
+        },
+        "reference_alerts": 89
+      },
+      "rc3": {
+        "phi": {
+          "accuracy": 0.944121,
+          "precision": 0.90107,
+          "recall": 0.975566,
+          "f1": 0.936839,
+          "roc_auc": 0.981869,
+          "pr_auc": 0.981952,
+          "brier_score": 0.042141,
+          "log_loss": 0.165122,
+          "ece_10bin": 0.046569,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 18627,
+            "fp": 1600,
+            "fn": 365,
+            "tp": 14573
+          },
+          "fpr": 0.079102,
+          "fnr": 0.024434
+        },
+        "edge": {
+          "accuracy": 0.88477,
+          "precision": 0.833459,
+          "recall": 0.983829,
+          "f1": 0.902423,
+          "roc_auc": 0.980158,
+          "pr_auc": 0.984518,
+          "brier_score": 0.071656,
+          "log_loss": 0.219256,
+          "ece_10bin": 0.068266,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 15350,
+            "fp": 4644,
+            "fn": 382,
+            "tp": 23241
+          },
+          "fpr": 0.23227,
+          "fnr": 0.016171
+        },
+        "reference_alerts": 59
+      }
+    },
+    "random_forest": {
+      "sha256": "36bb137d1b368bbd126d655324703135bf513bc79784838911d2fd1c6bf2fb1c",
+      "phi_val": {
+        "accuracy": 0.931637,
+        "precision": 0.955384,
+        "recall": 0.880171,
+        "f1": 0.916237,
+        "roc_auc": 0.990121,
+        "pr_auc": 0.986948,
+        "brier_score": 0.042972,
+        "log_loss": 0.140622,
+        "ece_10bin": 0.040537,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 19613,
+          "fp": 614,
+          "fn": 1790,
+          "tp": 13148
+        },
+        "fpr": 0.030355,
+        "fnr": 0.119829
+      },
+      "edge_val": {
+        "accuracy": 0.93741,
+        "precision": 0.914034,
+        "recall": 0.976252,
+        "f1": 0.944119,
+        "roc_auc": 0.989743,
+        "pr_auc": 0.991631,
+        "brier_score": 0.045716,
+        "log_loss": 0.154894,
+        "ece_10bin": 0.044754,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 17825,
+          "fp": 2169,
+          "fn": 561,
+          "tp": 23062
+        },
+        "fpr": 0.108483,
+        "fnr": 0.023748
+      },
+      "original": {
+        "phi": {
+          "accuracy": 0.977876,
+          "precision": 0.958134,
+          "recall": 0.99123,
+          "f1": 0.974401,
+          "roc_auc": 0.997148,
+          "pr_auc": 0.997198,
+          "brier_score": 0.016559,
+          "log_loss": 0.065935,
+          "ece_10bin": 0.024627,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 19580,
+            "fp": 647,
+            "fn": 131,
+            "tp": 14807
+          },
+          "fpr": 0.031987,
+          "fnr": 0.00877
+        },
+        "edge": {
+          "accuracy": 0.543251,
+          "precision": 0.542502,
+          "recall": 0.999873,
+          "f1": 0.703374,
+          "roc_auc": 0.497957,
+          "pr_auc": 0.540397,
+          "brier_score": 0.455965,
+          "log_loss": 15.72207,
+          "ece_10bin": 0.456114,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 75,
+            "fp": 19919,
+            "fn": 3,
+            "tp": 23620
+          },
+          "fpr": 0.996249,
+          "fnr": 0.000127
+        },
+        "reference_alerts": 200
+      },
+      "rc2": {
+        "phi": {
+          "accuracy": 0.975231,
+          "precision": 0.957226,
+          "recall": 0.985741,
+          "f1": 0.971274,
+          "roc_auc": 0.996698,
+          "pr_auc": 0.996608,
+          "brier_score": 0.018255,
+          "log_loss": 0.071034,
+          "ece_10bin": 0.02214,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 19569,
+            "fp": 658,
+            "fn": 213,
+            "tp": 14725
+          },
+          "fpr": 0.032531,
+          "fnr": 0.014259
+        },
+        "edge": {
+          "accuracy": 0.625605,
+          "precision": 0.591398,
+          "recall": 0.998815,
+          "f1": 0.742916,
+          "roc_auc": 0.900045,
+          "pr_auc": 0.894506,
+          "brier_score": 0.324248,
+          "log_loss": 1.866685,
+          "ece_10bin": 0.359484,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 3692,
+            "fp": 16302,
+            "fn": 28,
+            "tp": 23595
+          },
+          "fpr": 0.815345,
+          "fnr": 0.001185
+        },
+        "reference_alerts": 123
+      },
+      "rc3": {
+        "phi": {
+          "accuracy": 0.971705,
+          "precision": 0.956818,
+          "recall": 0.977507,
+          "f1": 0.967052,
+          "roc_auc": 0.995792,
+          "pr_auc": 0.995451,
+          "brier_score": 0.020784,
+          "log_loss": 0.079373,
+          "ece_10bin": 0.020047,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 19568,
+            "fp": 659,
+            "fn": 336,
+            "tp": 14602
+          },
+          "fpr": 0.03258,
+          "fnr": 0.022493
+        },
+        "edge": {
+          "accuracy": 0.935071,
+          "precision": 0.908934,
+          "recall": 0.978115,
+          "f1": 0.942256,
+          "roc_auc": 0.989824,
+          "pr_auc": 0.991623,
+          "brier_score": 0.046582,
+          "log_loss": 0.157388,
+          "ece_10bin": 0.046814,
+          "threshold": 0.5,
+          "confusion_matrix": {
+            "tn": 17679,
+            "fp": 2315,
+            "fn": 517,
+            "tp": 23106
+          },
+          "fpr": 0.115785,
+          "fnr": 0.021885
+        },
+        "reference_alerts": 61
+      }
+    }
+  },
+  "threshold": 0.5,
+  "inputs": {
+    "data/processed/train_features.csv": "2362f5a1dd618057e1e0150cda10ac4ce7417dfb77e0ef512022f3eee954d302",
+    "data/processed/val_features.csv": "ab314889ab916c77426133e4683671b43cd64d2699b2cb0c48c28ac2dfab1a2f",
+    "data/processed/test_features.csv": "0a5a0ff5e32334a6db3393c359634c954e5673f5d0fae406a54d8aad341591ec",
+    "data/processed/edgephish-v1.csv": "6e5e9446cdc7a2990bbf11c89baed2a3e7d34d56e5d1e690db3b25a2cb396186",
+    "data/reference-v1.csv": "191e5556b4fbe503138342b28ad1474948d0b068fdc47a4c9d5f017e6e0b33d2",
+    "src/models/multisource.py": "9b7f63fd5b3cba450252f2ff5484163bee2fc9c747276bba50998210dc7c1e85",
+    "src/data/edgephish.py": "11255d06bd0fa6681e065d43f853f955d8eaa6b5c3d0992ffd44f9749a5d9e7e",
+    "src/models/compare_four.py": "f03985acc9ccf105e2a76afaa4031cca0ebdb1b1fd06a5548a8d701203704071",
+    "requirements.lock": "da04d9f3ac990bb4736c7af8592478cebf4ee538621136d4c6e56ec2401e84a6"
+  },
+  "selection": "decision_tree"
+}

@@ -1,0 +1,31 @@
+# Core data & machine learning
+numpy>=1.26.0,<3.0.0
+pandas>=2.2.0,<3.0.0
+scikit-learn>=1.5.0,<2.0.0
+scipy>=1.13.0,<2.0.0
+joblib>=1.4.0,<2.0.0
+
+# Explainability & visualization
+shap>=0.46.0,<1.0.0
+matplotlib>=3.9.0,<4.0.0
+seaborn>=0.13.0,<1.0.0
+
+# URL & Public Suffix parsing (offline snapshot mode)
+tldextract>=5.1.0,<6.0.0
+
+# Backend API
+fastapi>=0.115.0,<1.0.0
+uvicorn>=0.30.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+
+# Frontend UI
+altair>=6.0,<7
+streamlit>=1.68.0,<2.0.0
+requests>=2.32.0,<3.0.0
+
+# Testing & notebooks
+pytest>=8.3.0,<9.0.0
+httpx>=0.27.0,<1.0.0
+nbformat>=5.10.0,<6.0.0
+
+reportlab>=5.1.3,<6

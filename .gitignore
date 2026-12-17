@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local runtime DB & temporary files
+*.sqlite3-journal
+*.db-journal
+artifacts/scan_history.db
+data/raw/*.csv
+data/processed/*.parquet
+data/processed/*.csv
+tmp/
+output/
+
+# Unused intermediate experiment runs (~178 MB; kept locally, not needed by runtime/tests/Docker)
+experiments/1.1.0-rc2/
+experiments/1.1.0-rc6/
+experiments/1.1.0-rc7/
+experiments/1.1.0-rc8/
+experiments/1.1.0-rc9/*.joblib
+
+# Keep folder docs & metadata
+!data/README.md
+!data/raw/uci_metadata.json

@@ -1,0 +1,216 @@
+{
+  "cleaning": {
+    "raw_row_count": 235795,
+    "raw_label_counts": {
+      "1": 134850,
+      "0": 100945
+    },
+    "null_or_empty_urls_dropped": 0,
+    "canonical_label_mapping": {
+      "raw_1_legitimate": 0,
+      "raw_0_phishing": 1
+    },
+    "exact_url_label_conflicts_dropped": 0,
+    "exact_duplicate_urls_dropped": 425,
+    "urls_exceeding_max_api_length_2048": 8,
+    "malformed_empty_host_dropped": 0,
+    "canonical_url_label_conflicts_dropped": 2,
+    "canonical_duplicate_urls_dropped": 934,
+    "clean_row_count": 234434,
+    "clean_class_counts": {
+      "benign_0": 134849,
+      "phishing_1": 99585
+    },
+    "clean_phishing_rate": 0.424789,
+    "unique_registered_domains": 175508,
+    "mixed_label_registered_domains_count": 119,
+    "mixed_label_registered_domains_sample": [
+      "1x.com",
+      "acm.org",
+      "adgf.am",
+      "adobe.com",
+      "agilecrm.com",
+      "airlinemeals.net",
+      "alphauniforms.ae",
+      "altervista.org",
+      "amna.gr",
+      "art.pl",
+      "bestdoctors.com",
+      "biz.ua",
+      "bnpb.go.id",
+      "bookmark.com",
+      "cargillsceylon.com",
+      "cbass.com",
+      "che-fare.com",
+      "chippc.com",
+      "cleverreach.com",
+      "clickfunnels.com"
+    ],
+    "top_15_domains_overall": [
+      {
+        "domain": "web.app",
+        "count": 5679
+      },
+      {
+        "domain": "firebaseapp.com",
+        "count": 5531
+      },
+      {
+        "domain": "repl.co",
+        "count": 3633
+      },
+      {
+        "domain": "weeblysite.com",
+        "count": 3076
+      },
+      {
+        "domain": "ipfs.io",
+        "count": 1550
+      },
+      {
+        "domain": "workers.dev",
+        "count": 1397
+      },
+      {
+        "domain": "square.site",
+        "count": 1174
+      },
+      {
+        "domain": "dweb.link",
+        "count": 945
+      },
+      {
+        "domain": "xsph.ru",
+        "count": 928
+      },
+      {
+        "domain": "pantheonsite.io",
+        "count": 870
+      },
+      {
+        "domain": "google.com",
+        "count": 782
+      },
+      {
+        "domain": "godaddysites.com",
+        "count": 758
+      },
+      {
+        "domain": "duckdns.org",
+        "count": 635
+      },
+      {
+        "domain": "webwave.dev",
+        "count": 553
+      },
+      {
+        "domain": "weebly.com",
+        "count": 547
+      }
+    ],
+    "top_15_domains_phishing": [
+      {
+        "domain": "web.app",
+        "count": 5679
+      },
+      {
+        "domain": "firebaseapp.com",
+        "count": 5531
+      },
+      {
+        "domain": "repl.co",
+        "count": 3633
+      },
+      {
+        "domain": "weeblysite.com",
+        "count": 3076
+      },
+      {
+        "domain": "ipfs.io",
+        "count": 1550
+      },
+      {
+        "domain": "workers.dev",
+        "count": 1397
+      },
+      {
+        "domain": "square.site",
+        "count": 1174
+      },
+      {
+        "domain": "dweb.link",
+        "count": 945
+      },
+      {
+        "domain": "xsph.ru",
+        "count": 928
+      },
+      {
+        "domain": "pantheonsite.io",
+        "count": 870
+      },
+      {
+        "domain": "google.com",
+        "count": 782
+      },
+      {
+        "domain": "godaddysites.com",
+        "count": 758
+      },
+      {
+        "domain": "duckdns.org",
+        "count": 634
+      },
+      {
+        "domain": "webwave.dev",
+        "count": 553
+      },
+      {
+        "domain": "weebly.com",
+        "count": 547
+      }
+    ]
+  },
+  "splitting": {
+    "method": "Deterministic LPT Stratified Group Split (70/15/15) by registered_domain",
+    "group_unit": "registered_domain",
+    "random_seed": 42,
+    "url_overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "registered_domain_overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "splits": {
+      "train": {
+        "rows": 164104,
+        "proportion": 0.700001,
+        "benign_0": 94395,
+        "phishing_1": 69709,
+        "phishing_rate": 0.424786,
+        "unique_registered_domains": 134189
+      },
+      "val": {
+        "rows": 35165,
+        "proportion": 0.15,
+        "benign_0": 20227,
+        "phishing_1": 14938,
+        "phishing_rate": 0.424797,
+        "unique_registered_domains": 20659
+      },
+      "test": {
+        "rows": 35165,
+        "proportion": 0.15,
+        "benign_0": 20227,
+        "phishing_1": 14938,
+        "phishing_rate": 0.424797,
+        "unique_registered_domains": 20660
+      }
+    }
+  },
+  "output_csv": "D:\\DATA\\HocMayBM\\SafeWeb AI\\data\\processed\\clean_urls.csv"
+}

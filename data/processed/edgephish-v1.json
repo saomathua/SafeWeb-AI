@@ -1,0 +1,52 @@
+{
+  "raw": 340000,
+  "invalid": 386,
+  "overlap": 48183,
+  "conflicting_rows": 0,
+  "duplicates": 648,
+  "kept": 290783,
+  "doi": "10.5281/zenodo.19371661",
+  "sha256": "8a864a7fb867cce6f2a3dfff9c11ad327a95b9fa01d9912ee6c9b918e24c3d4d",
+  "features_sha256": "6e5e9446cdc7a2990bbf11c89baed2a3e7d34d56e5d1e690db3b25a2cb396186",
+  "split": {
+    "method": "Deterministic LPT Stratified Group Split (70/15/15) by registered_domain",
+    "group_unit": "registered_domain",
+    "random_seed": 42,
+    "url_overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "registered_domain_overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "splits": {
+      "train": {
+        "rows": 203549,
+        "proportion": 0.700003,
+        "benign_0": 93308,
+        "phishing_1": 110241,
+        "phishing_rate": 0.541594,
+        "unique_registered_domains": 135758
+      },
+      "val": {
+        "rows": 43617,
+        "proportion": 0.149998,
+        "benign_0": 19994,
+        "phishing_1": 23623,
+        "phishing_rate": 0.541601,
+        "unique_registered_domains": 10720
+      },
+      "test": {
+        "rows": 43617,
+        "proportion": 0.149998,
+        "benign_0": 19994,
+        "phishing_1": 23623,
+        "phishing_rate": 0.541601,
+        "unique_registered_domains": 10723
+      }
+    }
+  }
+}

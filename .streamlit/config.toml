@@ -1,0 +1,25 @@
+[theme]
+font = "sans serif"
+baseRadius = "0.75rem"
+
+[theme.light]
+primaryColor = "#1D60D7"
+backgroundColor = "#F3F6FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#132946"
+
+[theme.dark]
+primaryColor = "#81B4FF"
+backgroundColor = "#0C1628"
+secondaryBackgroundColor = "#16253C"
+textColor = "#E7F0FF"
+
+[client]
+toolbarMode = "viewer"
+showErrorDetails = false
+
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 2

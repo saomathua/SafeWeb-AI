@@ -1,0 +1,104 @@
+{
+  "threshold": 0.43,
+  "validation": {
+    "phi": {
+      "accuracy": 0.93994,
+      "precision": 0.936318,
+      "recall": 0.921275,
+      "f1": 0.928735,
+      "roc_auc": 0.988703,
+      "pr_auc": 0.984971,
+      "brier_score": 0.041734,
+      "log_loss": 0.145959,
+      "ece_10bin": 0.035181,
+      "threshold": 0.43,
+      "confusion_matrix": {
+        "tn": 19291,
+        "fp": 936,
+        "fn": 1176,
+        "tp": 13762
+      },
+      "fpr": 0.046275,
+      "fnr": 0.078725,
+      "https_count": 12315,
+      "https_recall": 0.9088915956151036
+    },
+    "edge": {
+      "accuracy": 0.930348,
+      "precision": 0.896705,
+      "recall": 0.984845,
+      "f1": 0.93871,
+      "roc_auc": 0.989704,
+      "pr_auc": 0.991669,
+      "brier_score": 0.046586,
+      "log_loss": 0.158953,
+      "ece_10bin": 0.049492,
+      "threshold": 0.43,
+      "confusion_matrix": {
+        "tn": 17314,
+        "fp": 2680,
+        "fn": 358,
+        "tp": 23265
+      },
+      "fpr": 0.13404,
+      "fnr": 0.015155,
+      "https_count": 440,
+      "https_recall": 0.9113636363636364
+    }
+  },
+  "model_sha256": "43aaebb36abc979152a5a8c56f43f86504fcf029669ac83d0469cb43ad42bf6e",
+  "test": {
+    "phi": {
+      "accuracy": 0.963344,
+      "precision": 0.934267,
+      "recall": 0.982862,
+      "f1": 0.957949,
+      "roc_auc": 0.99478,
+      "pr_auc": 0.994292,
+      "brier_score": 0.025135,
+      "log_loss": 0.099637,
+      "ece_10bin": 0.034612,
+      "threshold": 0.43,
+      "confusion_matrix": {
+        "tn": 19194,
+        "fp": 1033,
+        "fn": 256,
+        "tp": 14682
+      },
+      "fpr": 0.05107,
+      "fnr": 0.017138,
+      "https_count": 11862,
+      "https_recall": 0.9799359298600573
+    },
+    "edge": {
+      "accuracy": 0.927414,
+      "precision": 0.891222,
+      "recall": 0.986369,
+      "f1": 0.936385,
+      "roc_auc": 0.989778,
+      "pr_auc": 0.991607,
+      "brier_score": 0.047536,
+      "log_loss": 0.161871,
+      "ece_10bin": 0.051184,
+      "threshold": 0.43,
+      "confusion_matrix": {
+        "tn": 17150,
+        "fp": 2844,
+        "fn": 322,
+        "tp": 23301
+      },
+      "fpr": 0.142243,
+      "fnr": 0.013631,
+      "https_count": 298,
+      "https_recall": 0.825503355704698
+    }
+  },
+  "reference": {
+    "rows": 200,
+    "alerts": 62
+  },
+  "external": {
+    "rows": 385,
+    "alerts": 237
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "other_protocol": 58,
+  "overlap": 542,
+  "ambiguous": 18,
+  "duplicate": 2,
+  "invalid": 1,
+  "blank": 23161,
+  "kept": 385,
+  "domains": 325,
+  "doi": "10.5281/zenodo.22054210",
+  "sha256": "1ac9232f3604151605bf0f63e722eb0ae4ae61f040cb5fab6f547f6242fb6d09",
+  "rc3": 216,
+  "rc4_default": 244,
+  "rc4_tuned": 279
+}

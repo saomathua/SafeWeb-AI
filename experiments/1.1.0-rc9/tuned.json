@@ -1,0 +1,111 @@
+{
+  "threshold": 0.52,
+  "model_sha256": "916d284803df4142f3cf40e614e662d70037d6ce81dbfc9481cb3e395a0a3d9d",
+  "script_sha256": "e783a225792bbdebeb4f7bb170cc6c3a7ceba961a4469a5d64bd17d001ba8fed",
+  "cache_sha256": "ca18962772e34934da771fbfcb698bee9245a134d66e04d20c5c9205c469df14",
+  "train_rows": 353036,
+  "calibration_rows": 42862,
+  "validation": {
+    "edge": {
+      "accuracy": 0.932045,
+      "precision": 0.906785,
+      "recall": 0.974728,
+      "f1": 0.93953,
+      "roc_auc": 0.990613,
+      "pr_auc": 0.991764,
+      "brier_score": 0.040726,
+      "log_loss": 0.138135,
+      "ece_10bin": 0.0335,
+      "threshold": 0.52,
+      "confusion_matrix": {
+        "tn": 17627,
+        "fp": 2367,
+        "fn": 597,
+        "tp": 23026
+      },
+      "fpr": 0.118386,
+      "fnr": 0.025272,
+      "https_count": 440,
+      "https_recall": 0.9386363636363636,
+      "deep_threshold": 0.3
+    },
+    "phi": {
+      "accuracy": 0.956206,
+      "precision": 0.954848,
+      "recall": 0.941425,
+      "f1": 0.948089,
+      "roc_auc": 0.98877,
+      "pr_auc": 0.984216,
+      "brier_score": 0.043766,
+      "log_loss": 0.145643,
+      "ece_10bin": 0.024629,
+      "threshold": 0.52,
+      "confusion_matrix": {
+        "tn": 19562,
+        "fp": 665,
+        "fn": 875,
+        "tp": 14063
+      },
+      "fpr": 0.032877,
+      "fnr": 0.058575,
+      "https_count": 12315,
+      "https_recall": 0.9337393422655298,
+      "deep_threshold": 0.3
+    }
+  },
+  "test": {
+    "edge": {
+      "accuracy": 0.931219,
+      "precision": 0.904103,
+      "recall": 0.976591,
+      "f1": 0.93895,
+      "roc_auc": 0.991133,
+      "pr_auc": 0.992145,
+      "brier_score": 0.04071,
+      "log_loss": 0.13789,
+      "ece_10bin": 0.036958,
+      "threshold": 0.52,
+      "confusion_matrix": {
+        "tn": 17547,
+        "fp": 2447,
+        "fn": 553,
+        "tp": 23070
+      },
+      "fpr": 0.122387,
+      "fnr": 0.023409,
+      "https_count": 298,
+      "https_recall": 0.9228187919463087,
+      "deep_threshold": 0.3
+    },
+    "phi": {
+      "accuracy": 0.97324,
+      "precision": 0.951778,
+      "recall": 0.987013,
+      "f1": 0.969076,
+      "roc_auc": 0.995349,
+      "pr_auc": 0.994276,
+      "brier_score": 0.022787,
+      "log_loss": 0.087083,
+      "ece_10bin": 0.022333,
+      "threshold": 0.52,
+      "confusion_matrix": {
+        "tn": 19480,
+        "fp": 747,
+        "fn": 194,
+        "tp": 14744
+      },
+      "fpr": 0.036931,
+      "fnr": 0.012987,
+      "https_count": 11862,
+      "https_recall": 0.9857528241443264,
+      "deep_threshold": 0.3
+    }
+  },
+  "reference": {
+    "rows": 200,
+    "alerts": 71
+  },
+  "policy_sha256": "bfb122b536802facc32b2def2eaa8695ecfb1c0fa9c9bad53a7440c7d80e8d05",
+  "deep_threshold": 0.3,
+  "parent_sha256": "1da6dd20c5c03077732a30e515e42005b72a023fa0f97c35525d905b5bc9b1e9"
+}
