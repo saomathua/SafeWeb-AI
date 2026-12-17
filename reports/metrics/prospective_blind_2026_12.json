@@ -1,0 +1,609 @@
+{
+  "dataset": {
+    "collected_at_utc": "2026-12-17T03:05:24.881699+00:00",
+    "snapshot_file": "data/prospective-2026-12.csv",
+    "snapshot_sha256": "7685071a059e4e76a6f81fe553e00266f86d882677dcba4a2c24762a1090aaa4",
+    "known_blocked_domains": 494324,
+    "domain_overlap_with_prior_sets": 0,
+    "total_rows": 800,
+    "unique_registered_domains": 800,
+    "class_counts": {
+      "benign": 400,
+      "phishing": 400
+    },
+    "slice_counts": {
+      "phishing_https": 304,
+      "benign_deep_https": 200,
+      "benign_root_https": 200,
+      "phishing_http": 96
+    },
+    "source_counts": {
+      "phishing_database_active": 325,
+      "wikipedia_external_refs": 200,
+      "tranco_top100k": 200,
+      "openphish_community_feed": 75
+    },
+    "collection_stats": {
+      "openphish_raw": 300,
+      "openphish_kept": 75,
+      "phishing_db_raw": 789054,
+      "phishing_db_eligible": 209825,
+      "phishing_overlap_removed": 316378,
+      "phishing_invalid_removed": 339,
+      "tranco_top100k_scanned": 100000,
+      "tranco_eligible": 60484,
+      "wiki_api_calls": 10,
+      "wiki_raw_links": 4911
+    },
+    "seed": 42,
+    "note": "Collected strictly after RC11 model freeze (2026-12-13). Zero overlap with any registered domain in PhiUSIIL, EdgePhish, PhreshPhish (train/test), or reference-v1.csv. Benign URLs are proxy-benign (Tranco top-100k + Wikipedia citations); phishing URLs come from live public community feeds (OpenPhish + Phishing.Database)."
+  },
+  "frozen_models": [
+    {
+      "label": "Random Forest RC11",
+      "model_key": "forest_rc11",
+      "model_name": "Random Forest",
+      "model_version": "1.1.0-rc11",
+      "num_features": 35,
+      "threshold": 0.51,
+      "deep_threshold": 0.34,
+      "overall": {
+        "accuracy": 0.82625,
+        "precision": 0.871795,
+        "recall": 0.765,
+        "f1": 0.814913,
+        "roc_auc": 0.893366,
+        "pr_auc": 0.891285,
+        "brier_score": 0.14276,
+        "log_loss": 0.45979,
+        "ece_10bin": 0.105542,
+        "threshold": 0.51,
+        "confusion_matrix": {
+          "tn": 355,
+          "fp": 45,
+          "fn": 94,
+          "tp": 306
+        },
+        "fpr": 0.1125,
+        "fnr": 0.235,
+        "https_count": 304,
+        "https_recall": 0.7006578947368421,
+        "deep_threshold": 0.34,
+        "mcc": 0.6574515878540156,
+        "balanced_accuracy": 0.8262499999999999
+      },
+      "slices": {
+        "benign_deep_https": {
+          "count": 200,
+          "false_alarms_fp": 27,
+          "correct_tn": 173,
+          "fpr": 0.135,
+          "mean_score": 0.127156
+        },
+        "benign_root_https": {
+          "count": 200,
+          "false_alarms_fp": 18,
+          "correct_tn": 182,
+          "fpr": 0.09,
+          "mean_score": 0.149857
+        },
+        "phishing_http": {
+          "count": 96,
+          "detected_tp": 93,
+          "missed_fn": 3,
+          "recall": 0.96875,
+          "mean_score": 0.911443
+        },
+        "phishing_https": {
+          "count": 304,
+          "detected_tp": 213,
+          "missed_fn": 91,
+          "recall": 0.700658,
+          "mean_score": 0.594523
+        }
+      }
+    },
+    {
+      "label": "Decision Tree RC11",
+      "model_key": "tree_rc11",
+      "model_name": "Decision Tree",
+      "model_version": "1.1.0-rc11",
+      "num_features": 35,
+      "threshold": 0.3,
+      "deep_threshold": 0.3,
+      "overall": {
+        "accuracy": 0.78125,
+        "precision": 0.839879,
+        "recall": 0.695,
+        "f1": 0.760602,
+        "roc_auc": 0.817037,
+        "pr_auc": 0.790962,
+        "brier_score": 0.180031,
+        "log_loss": 0.568342,
+        "ece_10bin": 0.125061,
+        "threshold": 0.3,
+        "confusion_matrix": {
+          "tn": 347,
+          "fp": 53,
+          "fn": 122,
+          "tp": 278
+        },
+        "fpr": 0.1325,
+        "fnr": 0.305,
+        "https_count": 304,
+        "https_recall": 0.6151315789473685,
+        "deep_threshold": 0.3,
+        "mcc": 0.5710604718842964,
+        "balanced_accuracy": 0.78125
+      },
+      "slices": {
+        "benign_deep_https": {
+          "count": 200,
+          "false_alarms_fp": 27,
+          "correct_tn": 173,
+          "fpr": 0.135,
+          "mean_score": 0.176621
+        },
+        "benign_root_https": {
+          "count": 200,
+          "false_alarms_fp": 26,
+          "correct_tn": 174,
+          "fpr": 0.13,
+          "mean_score": 0.189896
+        },
+        "phishing_http": {
+          "count": 96,
+          "detected_tp": 91,
+          "missed_fn": 5,
+          "recall": 0.947917,
+          "mean_score": 0.85943
+        },
+        "phishing_https": {
+          "count": 304,
+          "detected_tp": 187,
+          "missed_fn": 117,
+          "recall": 0.615132,
+          "mean_score": 0.555826
+        }
+      }
+    },
+    {
+      "label": "Logistic Regression RC11",
+      "model_key": "lr_rc11",
+      "model_name": "Logistic Regression",
+      "model_version": "1.1.0-rc11",
+      "num_features": 35,
+      "threshold": 0.46,
+      "deep_threshold": 0.3,
+      "overall": {
+        "accuracy": 0.79875,
+        "precision": 0.876972,
+        "recall": 0.695,
+        "f1": 0.775453,
+        "roc_auc": 0.886122,
+        "pr_auc": 0.882131,
+        "brier_score": 0.159358,
+        "log_loss": 0.490822,
+        "ece_10bin": 0.106726,
+        "threshold": 0.46,
+        "confusion_matrix": {
+          "tn": 361,
+          "fp": 39,
+          "fn": 122,
+          "tp": 278
+        },
+        "fpr": 0.0975,
+        "fnr": 0.305,
+        "https_count": 304,
+        "https_recall": 0.6019736842105263,
+        "deep_threshold": 0.3,
+        "mcc": 0.610793918785905,
+        "balanced_accuracy": 0.79875
+      },
+      "slices": {
+        "benign_deep_https": {
+          "count": 200,
+          "false_alarms_fp": 23,
+          "correct_tn": 177,
+          "fpr": 0.115,
+          "mean_score": 0.153231
+        },
+        "benign_root_https": {
+          "count": 200,
+          "false_alarms_fp": 16,
+          "correct_tn": 184,
+          "fpr": 0.08,
+          "mean_score": 0.173545
+        },
+        "phishing_http": {
+          "count": 96,
+          "detected_tp": 95,
+          "missed_fn": 1,
+          "recall": 0.989583,
+          "mean_score": 0.888902
+        },
+        "phishing_https": {
+          "count": 304,
+          "detected_tp": 183,
+          "missed_fn": 121,
+          "recall": 0.601974,
+          "mean_score": 0.542649
+        }
+      }
+    },
+    {
+      "label": "LinearSVC RC11",
+      "model_key": "svm_rc11",
+      "model_name": "Support Vector Machine (LinearSVC)",
+      "model_version": "1.1.0-rc11",
+      "num_features": 35,
+      "threshold": 0.41,
+      "deep_threshold": 0.3,
+      "overall": {
+        "accuracy": 0.8025,
+        "precision": 0.873457,
+        "recall": 0.7075,
+        "f1": 0.781768,
+        "roc_auc": 0.885706,
+        "pr_auc": 0.884654,
+        "brier_score": 0.16423,
+        "log_loss": 0.502994,
+        "ece_10bin": 0.11613,
+        "threshold": 0.41,
+        "confusion_matrix": {
+          "tn": 359,
+          "fp": 41,
+          "fn": 117,
+          "tp": 283
+        },
+        "fpr": 0.1025,
+        "fnr": 0.2925,
+        "https_count": 304,
+        "https_recall": 0.6151315789473685,
+        "deep_threshold": 0.3,
+        "mcc": 0.6162251007800754,
+        "balanced_accuracy": 0.8025
+      },
+      "slices": {
+        "benign_deep_https": {
+          "count": 200,
+          "false_alarms_fp": 25,
+          "correct_tn": 175,
+          "fpr": 0.125,
+          "mean_score": 0.15683
+        },
+        "benign_root_https": {
+          "count": 200,
+          "false_alarms_fp": 16,
+          "correct_tn": 184,
+          "fpr": 0.08,
+          "mean_score": 0.17056
+        },
+        "phishing_http": {
+          "count": 96,
+          "detected_tp": 96,
+          "missed_fn": 0,
+          "recall": 1.0,
+          "mean_score": 0.890925
+        },
+        "phishing_https": {
+          "count": 304,
+          "detected_tp": 187,
+          "missed_fn": 117,
+          "recall": 0.615132,
+          "mean_score": 0.520718
+        }
+      }
+    },
+    {
+      "label": "Random Forest RC5",
+      "model_key": "forest_rc5",
+      "model_name": "Random Forest",
+      "model_version": "1.1.0-rc5",
+      "num_features": 27,
+      "threshold": 0.43,
+      "deep_threshold": null,
+      "overall": {
+        "accuracy": 0.79875,
+        "precision": 0.884244,
+        "recall": 0.6875,
+        "f1": 0.773558,
+        "roc_auc": 0.897613,
+        "pr_auc": 0.898044,
+        "brier_score": 0.153903,
+        "log_loss": 0.483526,
+        "ece_10bin": 0.120416,
+        "threshold": 0.43,
+        "confusion_matrix": {
+          "tn": 364,
+          "fp": 36,
+          "fn": 125,
+          "tp": 275
+        },
+        "fpr": 0.09,
+        "fnr": 0.3125,
+        "https_count": 304,
+        "https_recall": 0.5986842105263158,
+        "deep_threshold": 0.43,
+        "mcc": 0.6128628223653361,
+        "balanced_accuracy": 0.7987500000000001
+      },
+      "slices": {
+        "benign_deep_https": {
+          "count": 200,
+          "false_alarms_fp": 23,
+          "correct_tn": 177,
+          "fpr": 0.115,
+          "mean_score": 0.165403
+        },
+        "benign_root_https": {
+          "count": 200,
+          "false_alarms_fp": 13,
+          "correct_tn": 187,
+          "fpr": 0.065,
+          "mean_score": 0.095023
+        },
+        "phishing_http": {
+          "count": 96,
+          "detected_tp": 93,
+          "missed_fn": 3,
+          "recall": 0.96875,
+          "mean_score": 0.893735
+        },
+        "phishing_https": {
+          "count": 304,
+          "detected_tp": 182,
+          "missed_fn": 122,
+          "recall": 0.598684,
+          "mean_score": 0.564448
+        }
+      }
+    },
+    {
+      "label": "Decision Tree 1.0.0",
+      "model_key": "decision_tree",
+      "model_name": "Decision Tree",
+      "model_version": "1.0.0",
+      "num_features": 27,
+      "threshold": 0.5,
+      "deep_threshold": null,
+      "overall": {
+        "accuracy": 0.66,
+        "precision": 0.617216,
+        "recall": 0.8425,
+        "f1": 0.712474,
+        "roc_auc": 0.633434,
+        "pr_auc": 0.569559,
+        "brier_score": 0.326314,
+        "log_loss": 2.475415,
+        "ece_10bin": 0.317356,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 191,
+          "fp": 209,
+          "fn": 63,
+          "tp": 337
+        },
+        "fpr": 0.5225,
+        "fnr": 0.1575,
+        "https_count": 304,
+        "https_recall": 0.7927631578947368,
+        "deep_threshold": 0.5,
+        "mcc": 0.3437136581065699,
+        "balanced_accuracy": 0.66
+      },
+      "slices": {
+        "benign_deep_https": {
+          "count": 200,
+          "false_alarms_fp": 200,
+          "correct_tn": 0,
+          "fpr": 1.0,
+          "mean_score": 0.999843
+        },
+        "benign_root_https": {
+          "count": 200,
+          "false_alarms_fp": 9,
+          "correct_tn": 191,
+          "fpr": 0.045,
+          "mean_score": 0.063364
+        },
+        "phishing_http": {
+          "count": 96,
+          "detected_tp": 96,
+          "missed_fn": 0,
+          "recall": 1.0,
+          "mean_score": 0.999843
+        },
+        "phishing_https": {
+          "count": 304,
+          "detected_tp": 241,
+          "missed_fn": 63,
+          "recall": 0.792763,
+          "mean_score": 0.782502
+        }
+      }
+    }
+  ],
+  "weighting_ablation_blind": {
+    "uniform": {
+      "description": "Tr\u1ecdng s\u1ed1 \u0111\u1ec1u (1.0)",
+      "threshold": 0.52,
+      "deep_threshold": 0.3,
+      "overall": {
+        "accuracy": 0.82375,
+        "precision": 0.864789,
+        "recall": 0.7675,
+        "f1": 0.813245,
+        "roc_auc": 0.890541,
+        "pr_auc": 0.88667,
+        "brier_score": 0.149255,
+        "log_loss": 0.47958,
+        "ece_10bin": 0.117641,
+        "threshold": 0.52,
+        "confusion_matrix": {
+          "tn": 352,
+          "fp": 48,
+          "fn": 93,
+          "tp": 307
+        },
+        "fpr": 0.12,
+        "fnr": 0.2325,
+        "https_count": 304,
+        "https_recall": 0.6973684210526315,
+        "deep_threshold": 0.3,
+        "mcc": 0.6516367696088451,
+        "balanced_accuracy": 0.82375
+      },
+      "slices": {
+        "benign_deep_https": {
+          "count": 200,
+          "false_alarms_fp": 29,
+          "correct_tn": 171,
+          "fpr": 0.145,
+          "mean_score": 0.131613
+        },
+        "benign_root_https": {
+          "count": 200,
+          "false_alarms_fp": 19,
+          "correct_tn": 181,
+          "fpr": 0.095,
+          "mean_score": 0.150325
+        },
+        "phishing_http": {
+          "count": 96,
+          "detected_tp": 95,
+          "missed_fn": 1,
+          "recall": 0.989583,
+          "mean_score": 0.921195
+        },
+        "phishing_https": {
+          "count": 304,
+          "detected_tp": 212,
+          "missed_fn": 92,
+          "recall": 0.697368,
+          "mean_score": 0.571279
+        }
+      }
+    },
+    "class_weight_balanced": {
+      "description": "class_weight=\"balanced\"",
+      "threshold": 0.42,
+      "deep_threshold": 0.3,
+      "overall": {
+        "accuracy": 0.8175,
+        "precision": 0.867052,
+        "recall": 0.75,
+        "f1": 0.80429,
+        "roc_auc": 0.889975,
+        "pr_auc": 0.88821,
+        "brier_score": 0.149584,
+        "log_loss": 0.480997,
+        "ece_10bin": 0.117288,
+        "threshold": 0.42,
+        "confusion_matrix": {
+          "tn": 354,
+          "fp": 46,
+          "fn": 100,
+          "tp": 300
+        },
+        "fpr": 0.115,
+        "fnr": 0.25,
+        "https_count": 304,
+        "https_recall": 0.6710526315789473,
+        "deep_threshold": 0.3,
+        "mcc": 0.640866751573515,
+        "balanced_accuracy": 0.8175
+      },
+      "slices": {
+        "benign_deep_https": {
+          "count": 200,
+          "false_alarms_fp": 25,
+          "correct_tn": 175,
+          "fpr": 0.125,
+          "mean_score": 0.124992
+        },
+        "benign_root_https": {
+          "count": 200,
+          "false_alarms_fp": 21,
+          "correct_tn": 179,
+          "fpr": 0.105,
+          "mean_score": 0.151832
+        },
+        "phishing_http": {
+          "count": 96,
+          "detected_tp": 96,
+          "missed_fn": 0,
+          "recall": 1.0,
+          "mean_score": 0.921472
+        },
+        "phishing_https": {
+          "count": 304,
+          "detected_tp": 204,
+          "missed_fn": 100,
+          "recall": 0.671053,
+          "mean_score": 0.568009
+        }
+      }
+    },
+    "rc11_https_2p5": {
+      "description": "Tr\u1ecdng s\u1ed1 RC11 (2.5\u00d7 HTTPS phishing ngu\u1ed3n c\u0169)",
+      "threshold": 0.51,
+      "deep_threshold": 0.34,
+      "overall": {
+        "accuracy": 0.82625,
+        "precision": 0.871795,
+        "recall": 0.765,
+        "f1": 0.814913,
+        "roc_auc": 0.893366,
+        "pr_auc": 0.891285,
+        "brier_score": 0.14276,
+        "log_loss": 0.45979,
+        "ece_10bin": 0.105542,
+        "threshold": 0.51,
+        "confusion_matrix": {
+          "tn": 355,
+          "fp": 45,
+          "fn": 94,
+          "tp": 306
+        },
+        "fpr": 0.1125,
+        "fnr": 0.235,
+        "https_count": 304,
+        "https_recall": 0.7006578947368421,
+        "deep_threshold": 0.34,
+        "mcc": 0.6574515878540156,
+        "balanced_accuracy": 0.8262499999999999
+      },
+      "slices": {
+        "benign_deep_https": {
+          "count": 200,
+          "false_alarms_fp": 27,
+          "correct_tn": 173,
+          "fpr": 0.135,
+          "mean_score": 0.127156
+        },
+        "benign_root_https": {
+          "count": 200,
+          "false_alarms_fp": 18,
+          "correct_tn": 182,
+          "fpr": 0.09,
+          "mean_score": 0.149857
+        },
+        "phishing_http": {
+          "count": 96,
+          "detected_tp": 93,
+          "missed_fn": 3,
+          "recall": 0.96875,
+          "mean_score": 0.911443
+        },
+        "phishing_https": {
+          "count": 304,
+          "detected_tp": 213,
+          "missed_fn": 91,
+          "recall": 0.700658,
+          "mean_score": 0.594523
+        }
+      }
+    }
+  }
+}

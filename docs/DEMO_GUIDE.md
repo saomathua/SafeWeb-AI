@@ -42,6 +42,10 @@ Nếu dùng Docker, chạy `docker compose up -d --build --wait` thay cho hai te
 
    Decision Tree 1.0.0 đạt F1 cao trên PhiUSIIL nhưng báo nhầm 99,62% URL hợp lệ trên EdgePhish. RC11 dùng ba nguồn, giảm báo nhầm trên EdgePhish và tăng phát hiện phishing HTTPS so với RC5. Tổng số bỏ sót EdgePhish tăng. [Báo cáo RC11](EXPERIMENT_RC11.md) ghi lại tiêu chí và giới hạn.
 
-3. **Đã đánh giá độc lập chưa?**
+3. **Đã đánh giá độc lập theo thời gian chưa?**
 
-   Train, validation và test được tách theo miền. Các phiên bản đã dùng lại test nhiều lần. Để đánh giá sau khi chốt RC11 cần một tập mới theo thời gian, gồm cả URL hợp lệ có đường dẫn sâu và mẫu phishing HTTPS.
+   Train, validation và test cũ được tách theo miền nhưng đã được xem lại qua nhiều phiên bản. Sau khi đóng băng RC11 (13/12/2026), dự án đã bổ sung [tập kiểm định mù 12/2026](EXPERIMENT_GROUP4.md) gồm **800 URL thuộc 800 tên miền mới hoàn toàn** (`0` trùng với 494.324 miền cũ), gồm cả 200 URL hợp lệ đường dẫn sâu và 304 phishing HTTPS. Trên tập mù này, Random Forest RC11 dẫn đầu 6 mô hình với F1 **81,49%**, MCC **0,6575** (giảm báo nhầm trên benign đường dẫn sâu từ 100% ở bản 1.0.0 xuống 13,50%), đồng thời vẫn thẳng thắn ghi nhận còn bỏ sót 29,93% phishing HTTPS mới như giới hạn bản chất của URL-only.
+
+4. **Trọng số `2,5×` trên phishing HTTPS có thực sự mang lại khác biệt không?**
+
+   Đã chạy [thực nghiệm đối chiếu có kiểm soát](EXPERIMENT_GROUP4.md) giữ nguyên toàn bộ dữ liệu, chia miền, `seed=42`, cấu hình cây và quy tắc chọn ngưỡng giữa 3 phương án (`uniform 1.0`, `class_weight="balanced"`, `RC11 2.5×`). Trọng số RC11 nhỉnh hơn về Pooled MCC (`0,7787` vs `0,7773`/`0,7747`), EdgePhish HTTPS Recall (`88,93%`) và Blind 12/2026 MCC (`0,6575`), nhưng mức chênh khá hẹp — chứng minh phần lớn hiệu quả đến từ dữ liệu đa nguồn và 35 đặc trưng.

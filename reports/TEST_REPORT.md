@@ -2,13 +2,13 @@
 
 | Môi trường | Lệnh thực thi | Kết quả |
 |---|---|---|
-| Windows, Python 3.12.10 | `scripts/safeweb.ps1 -Task test` (`pytest -q`) | **121/121 đạt**, 2 cảnh báo (62,78 giây) |
-| Docker (`python:3.12.14-slim`), `--network none` | `scripts/safeweb.ps1 -Task docker` | **121/121 đạt**, 2 cảnh báo (65,95 giây) |
+| Windows, Python 3.12.10 | `scripts/safeweb.ps1 -Task test` (`pytest -q`) | **123/123 đạt**, 2 cảnh báo (56,88 giây) |
+| Docker (`python:3.12.14-slim`), `--network none` | `scripts/safeweb.ps1 -Task docker` | **123/123 đạt**, 2 cảnh báo (36,32 giây) |
 | Docker Compose (`api` + `ui`) | `docker compose up -d --build --wait` | Cả 2 container **healthy** (`GET /api/v1/health` → `ok`, 10 mô hình; `POST /api/v1/scan` cho `https://example.com/about` → `Benign`, `0.204657`; UI `/_stcore/health` → `200 ok`) |
 
 Hai cảnh báo đến từ gói phụ thuộc OpenTelemetry và Starlette TestClient, không phát sinh từ mã nguồn SafeWeb AI.
 
-Các kiểm thử xác nhận chỉ `forest_rc11` được đánh dấu mặc định trong 10 lựa chọn, 6 mô hình nghiên cứu cũ được nạp lười (lazy-load) khi gọi tới và `TreeExplainer` chỉ khởi tạo khi cần giải thích, quét đơn và quét lô dùng `1.1.0-rc11`. Bốn thuật toán RC11 đều nhận 35 đặc trưng. Đã bổ sung kiểm thử định dạng hai đặc trưng nhị phân mở rộng (`doc_section`, `file_page`), cắt gọn hostname quá dài và bộ nhớ đệm khi xuất PDF, tùy chọn `include_explanation=false` cho so sánh nhanh nhiều mô hình (vẫn bắt buộc sinh giải thích khi `save_history=true`), cùng schema `BatchResponse` và giới hạn độ dài chuỗi trên `POST /api/v1/scan/batch`. Kiểm tra trực tiếp API cho ba URL trong [hướng dẫn demo](../docs/DEMO_GUIDE.md) cho kết quả khớp. Xem [đánh giá học máy](experiment_report.md) để phân biệt với kiểm thử phần mềm.
+Các kiểm thử xác nhận chỉ `forest_rc11` được đánh dấu mặc định trong 10 lựa chọn, 6 mô hình nghiên cứu cũ được nạp lười (lazy-load) khi gọi tới và `TreeExplainer` chỉ khởi tạo khi cần giải thích, quét đơn và quét lô dùng `1.1.0-rc11`. Bốn thuật toán RC11 đều nhận 35 đặc trưng. Đã bổ sung kiểm thử định dạng hai đặc trưng nhị phân mở rộng (`doc_section`, `file_page`), cắt gọn hostname quá dài và bộ nhớ đệm khi xuất PDF, tùy chọn `include_explanation=false` cho so sánh nhanh nhiều mô hình (vẫn bắt buộc sinh giải thích khi `save_history=true`), schema `BatchResponse` và giới hạn độ dài chuỗi trên `POST /api/v1/scan/batch`, cùng kiểm thử toàn vẹn SHA-256 và không trùng miền cho tập kiểm định mù `data/prospective-2026-12.csv` và báo cáo đối chiếu trọng số (`tests/test_prospective.py`). Kiểm tra trực tiếp API cho ba URL trong [hướng dẫn demo](../docs/DEMO_GUIDE.md) cho kết quả khớp. Xem [đánh giá học máy](experiment_report.md) để phân biệt với kiểm thử phần mềm.
 
 ## Lịch sử · Kiểm thử bản demo RC10 ngày 12/12/2026
 

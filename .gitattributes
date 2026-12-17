@@ -1,4 +1,5 @@
 data/reference-v1.csv text eol=lf
+data/prospective-2026-12.csv text eol=lf
 *.joblib binary
 src/models/challenger.py -text
 requirements.lock -text

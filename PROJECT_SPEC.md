@@ -6,7 +6,7 @@
 
 - [Random Forest RC11](docs/EXPERIMENT_RC11.md) dùng 35 đặc trưng, ba nguồn và hiệu chỉnh isotonic. Bốn mô hình RC11 dùng chung dữ liệu. Web, API và quét CSV mặc định dùng forest_rc11. Để thử RC10, RC5 hoặc bốn mô hình 1.0.0, mở Hiệu năng → Chế độ nghiên cứu nâng cao.
 - [Ứng dụng](docs/ARCHITECTURE.md) có 5 tab, quét CSV, tải PDF và tùy chọn lưu lịch sử với hạn 30 ngày cho bản ghi mới.
-- [Kiểm thử](reports/TEST_REPORT.md) và [báo cáo thực nghiệm](reports/experiment_report.md) ghi kết quả riêng. So sánh ba cách đặt trọng số và đánh giá trên dữ liệu mới theo thời gian vẫn chưa thực hiện.
+- [Kiểm thử](reports/TEST_REPORT.md) và [báo cáo thực nghiệm](reports/experiment_report.md) ghi kết quả riêng. Thực nghiệm [đối chiếu 3 phương án trọng số và đánh giá mù 12/2026](docs/EXPERIMENT_GROUP4.md) đã hoàn tất (800 URL thuộc 800 tên miền mới hoàn toàn, `0` miền trùng).
 
 ## Đặc tả và tiêu chí nghiệm thu 1.0.0
 

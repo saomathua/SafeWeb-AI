@@ -1,0 +1,39 @@
+{
+  "collected_at_utc": "2026-12-17T03:05:24.881699+00:00",
+  "snapshot_file": "data/prospective-2026-12.csv",
+  "snapshot_sha256": "7685071a059e4e76a6f81fe553e00266f86d882677dcba4a2c24762a1090aaa4",
+  "known_blocked_domains": 494324,
+  "domain_overlap_with_prior_sets": 0,
+  "total_rows": 800,
+  "unique_registered_domains": 800,
+  "class_counts": {
+    "benign": 400,
+    "phishing": 400
+  },
+  "slice_counts": {
+    "phishing_https": 304,
+    "benign_deep_https": 200,
+    "benign_root_https": 200,
+    "phishing_http": 96
+  },
+  "source_counts": {
+    "phishing_database_active": 325,
+    "wikipedia_external_refs": 200,
+    "tranco_top100k": 200,
+    "openphish_community_feed": 75
+  },
+  "collection_stats": {
+    "openphish_raw": 300,
+    "openphish_kept": 75,
+    "phishing_db_raw": 789054,
+    "phishing_db_eligible": 209825,
+    "phishing_overlap_removed": 316378,
+    "phishing_invalid_removed": 339,
+    "tranco_top100k_scanned": 100000,
+    "tranco_eligible": 60484,
+    "wiki_api_calls": 10,
+    "wiki_raw_links": 4911
+  },
+  "seed": 42,
+  "note": "Collected strictly after RC11 model freeze (2026-12-13). Zero overlap with any registered domain in PhiUSIIL, EdgePhish, PhreshPhish (train/test), or reference-v1.csv. Benign URLs are proxy-benign (Tranco top-100k + Wikipedia citations); phishing URLs come from live public community feeds (OpenPhish + Phishing.Database)."
+}

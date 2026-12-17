@@ -23,7 +23,8 @@ CMD ["python","-m","uvicorn","api.main:app","--host","0.0.0.0","--port","8000"]
 
 FROM runtime AS test
 COPY tests tests
-COPY data/reference-v1.csv data/
+COPY data/reference-v1.csv data/prospective-2026-12.csv data/prospective-2026-12.json data/
+COPY reports/metrics/rc11_weighting_ablation.json reports/metrics/prospective_blind_2026_12.json reports/metrics/
 COPY experiments/1.1.0-rc1 experiments/1.1.0-rc1
 COPY experiments/1.1.0-rc3 experiments/1.1.0-rc3
 COPY experiments/1.1.0-rc4/forest.joblib experiments/1.1.0-rc4/

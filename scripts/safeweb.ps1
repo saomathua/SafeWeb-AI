@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('test','smoke','docker','api','ui','experiment','edge','rc2','rc3','slices','rc4','external','rc5','rc10','rc11')]
+    [ValidateSet('test','smoke','docker','api','ui','experiment','edge','rc2','rc3','slices','rc4','external','rc5','rc10','rc11','ablation')]
     [string]$Task = 'test',
     [string]$PythonPath
 )
@@ -51,6 +51,7 @@ try {
         rc5        { & $PythonPath -m src.models.rc5 }
         rc10       { & $PythonPath -m src.models.rc10 }
         rc11       { & $PythonPath -m src.models.rc11 }
+        ablation   { & $PythonPath -m src.models.rc11_ablation }
     }
     if ($LASTEXITCODE) { throw "SafeWeb task '$Task' failed ($LASTEXITCODE)." }
 } finally {

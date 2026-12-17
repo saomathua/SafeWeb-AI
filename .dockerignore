@@ -17,12 +17,16 @@
 !reports/
 !reports/metrics/
 !reports/metrics/evaluation_summary.json
+!reports/metrics/rc11_weighting_ablation.json
+!reports/metrics/prospective_blind_2026_12.json
 !reports/figures/
 !reports/figures/*.png
 !tests/
 !tests/*.py
 !data/
 !data/reference-v1.csv
+!data/prospective-2026-12.csv
+!data/prospective-2026-12.json
 !experiments/
 !experiments/1.1.0-rc1/
 !experiments/1.1.0-rc1/*.joblib

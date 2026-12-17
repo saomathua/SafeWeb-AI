@@ -13,6 +13,7 @@ Xem [nguồn, nhãn và số dòng](../docs/DATASET.md). Các CSV lớn có th�
 | raw/phresh-train.csv, raw/phresh-test.csv | Hai phần PhreshPhish, chỉ URL và nhãn |
 | processed/phresh-extra.csv | 165.540 dòng để tách train, calibration và validation |
 | raw/Phishing URLs Fix.csv | Đánh giá bổ sung trước đây, không dùng học RC11 |
+| prospective-2026-12.csv, prospective-2026-12.json | Tập kiểm định mù theo thời gian sau khi chốt RC11 (800 URL / 800 miền mới, `0` trùng với 494.324 miền cũ) |
 
 Kiểm tra [danh sách inputs và SHA-256](../experiments/1.1.0-rc5/metrics.json) trước khi [tái lập RC10](../docs/EXPERIMENT_RC10.md#tái-lập). [Huấn luyện RC11](../docs/EXPERIMENT_RC11.md#tái-lập-và-sử-dụng) kiểm tra dữ liệu theo báo cáo RC10. Lệnh tải UCI bên dưới chỉ chuẩn bị nguồn đầu tiên.
 

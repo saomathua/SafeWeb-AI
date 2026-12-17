@@ -4,7 +4,7 @@
 
 **Bản demo dùng Random Forest 1.1.0-rc11** với 35 đặc trưng và hiệu chỉnh isotonic. Trên EdgePhish, 11,96% URL hợp lệ bị cảnh báo nhầm và 33/298 mẫu phishing HTTPS bị bỏ sót. Trên PhreshPhish, tỷ lệ báo nhầm là 15,49%. Không dùng điểm số để xác nhận một trang an toàn.
 
-[Lịch sử RC10](docs/EXPERIMENT_RC10.md) · [Quy trình RC5 và kết quả hai nguồn](docs/EXPERIMENT_RC5.md) · [RC3](docs/EXPERIMENT_RC3.md) · [RC1](docs/EXPERIMENT_RC1.md). Bốn mô hình 1.0.0 có trong chế độ nghiên cứu nâng cao.
+[Lịch sử RC10](docs/EXPERIMENT_RC10.md) · [Đối chiếu trọng số & tập mù 12/2026](docs/EXPERIMENT_GROUP4.md) · [Quy trình RC5 và kết quả hai nguồn](docs/EXPERIMENT_RC5.md) · [RC3](docs/EXPERIMENT_RC3.md) · [RC1](docs/EXPERIMENT_RC1.md). Bốn mô hình 1.0.0 có trong chế độ nghiên cứu nâng cao.
 
 > **Đồ án cuối môn Học máy bảo mật — Chủ đề 4: Học máy trong bảo vệ website (*Protecting the Consumer Web*)**
 
@@ -195,4 +195,5 @@ docker run --rm --network none safeweb-tests
 - [docs/SECURITY.md](docs/SECURITY.md) — Rà soát bảo mật & Threat Model
 - [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) — Kịch bản demo & câu hỏi bảo vệ đồ án
 - [reports/experiment_report.md](reports/experiment_report.md) — Báo cáo RC11 và liên kết bản gốc
+- [docs/EXPERIMENT_GROUP4.md](docs/EXPERIMENT_GROUP4.md) — Đối chiếu 3 phương án trọng số & Đánh giá mù theo thời gian 12/2026
 - [reports/TEST_REPORT.md](reports/TEST_REPORT.md) — Báo cáo kiểm thử Pytest
